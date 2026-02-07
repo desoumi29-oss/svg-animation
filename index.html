@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Rose Day — My Love</title>
+
+<style>
+:root{
+  --bg1:#fff1f4;
+  --bg2:#ffe3ea;
+  --rose1:#8b0f23;
+  --rose2:#c41633;
+}
+
+html,body{
+  margin:0;
+  height:100%;
+  font-family:"Segoe UI",sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  overflow-x:hidden;
+}
+
+.card{
+  max-width:520px;
+  margin:40px auto;
+  padding:28px;
+  background:rgba(255,255,255,0.7);
+  border-radius:24px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.12);
+  text-align:center;
+  position:relative;
+}
+
+/* 🌹 ROSE */
+.rose{
+  animation:bloom 1.8s ease-out forwards, pulse 4s ease-in-out infinite;
+}
+
+@keyframes bloom{
+  from{transform:scale(0.4);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+@keyframes pulse{
+  0%,100%{filter:drop-shadow(0 0 0 rgba(196,22,51,0))}
+  50%{filter:drop-shadow(0 0 20px rgba(196,22,51,0.45))}
+}
+
+/* ❤️ FLOATING HEARTS (FIXED ORIENTATION) */
+.heart{
+  position:absolute;
+  bottom:-30px;
+  animation:floatUp 6s linear infinite;
+  opacity:0;
+}
+
+.heart-shape{
+  width:14px;
+  height:14px;
+  background:#ff5c73;
+  position:relative;
+  transform:rotate(-45deg); /* shape only */
+  border-radius:4px;
+}
+
+.heart-shape::before,
+.heart-shape::after{
+  content:"";
+  position:absolute;
+  width:14px;
+  height:14px;
+  background:#ff5c73;
+  border-radius:50%;
+}
+
+.heart-shape::before{top:-7px;left:0}
+.heart-shape::after{left:7px;top:0}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0) scale(0.6);
+    opacity:0;
+  }
+  10%{opacity:1}
+  100%{
+    transform:translateY(-260px) scale(1);
+    opacity:0;
+  }
+}
+
+h1{color:var(--rose1)}
+.subtitle{color:#7a2a35}
+
+.message{
+  margin:18px auto;
+  padding:16px;
+  background:rgba(255,255,255,0.8);
+  border-radius:16px;
+  color:#5a222a;
+  line-height:1.45;
+}
+
+.btns{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-top:26px;
+  flex-wrap:wrap;
+}
+
+a.btn, button.music-btn{
+  padding:12px 18px;
+  border-radius:14px;
+  border:none;
+  text-decoration:none;
+  color:white;
+  cursor:pointer;
+  background:linear-gradient(135deg,var(--rose2),var(--rose1));
+  box-shadow:0 6px 14px rgba(177,18,38,0.35);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+  <!-- hearts -->
+  <div class="heart" style="left:20%;animation-delay:0s">
+    <div class="heart-shape"></div>
+  </div>
+  <div class="heart" style="left:50%;animation-delay:2s">
+    <div class="heart-shape"></div>
+  </div>
+  <div class="heart" style="left:75%;animation-delay:4s">
+    <div class="heart-shape"></div>
+  </div>
+
+  <!-- 🌹 ROSE -->
+  <svg class="rose" width="200" height="260" viewBox="0 0 200 260">
+    <defs>
+      <radialGradient id="petalGrad">
+        <stop offset="0%" stop-color="#ffd1d8"/>
+        <stop offset="60%" stop-color="#c41633"/>
+        <stop offset="100%" stop-color="#8b0f23"/>
+      </radialGradient>
+    </defs>
+
+    <rect x="97" y="120" width="6" height="120" rx="3" fill="#2f7a45"/>
+    <path d="M100 165 C60 150 45 180 65 200" fill="#3f8f52"/>
+    <path d="M100 175 C140 155 160 190 140 210" fill="#3f8f52"/>
+
+    <ellipse cx="100" cy="70" rx="48" ry="38" fill="url(#petalGrad)"/>
+    <ellipse cx="78" cy="80" rx="38" ry="30" fill="url(#petalGrad)"/>
+    <ellipse cx="122" cy="80" rx="38" ry="30" fill="url(#petalGrad)"/>
+    <ellipse cx="100" cy="92" rx="30" ry="26" fill="url(#petalGrad)"/>
+    <ellipse cx="100" cy="80" rx="18" ry="18" fill="#ffd1d8"/>
+  </svg>
+
+  <h1>Happy Rose Day, My Love 🌹</h1>
+  <p class="subtitle">For Soumik — the one who makes my heart feel at home</p>
+
+  <div class="message">
+    This rose is for you, Soumik — a reminder of how deeply you’re loved. In the garden of life, you're my most cherished blossom.
+    <br><br>
+    Just like this rose, my feelings for you keep blooming, deeper and more beautiful with time. ❤️
+  </div>
+
+  <div class="btns">
+    <a class="btn" href="rose_day.gif" download>Download My Rose</a>
+    <button class="music-btn" onclick="startMusic()">Tap to start music 💕</button>
+  </div>
+
+</div>
+
+<script>
+function startMusic(){
+  const music = document.getElementById("bgMusic");
+  music.play();
+  event.target.innerText="Music Playing 🎶";
+  event.target.disabled=true;
+}
+</script>
+
+</body>
+</html>
